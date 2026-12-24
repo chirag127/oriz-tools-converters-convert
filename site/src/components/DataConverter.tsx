@@ -18,7 +18,8 @@ export default function DataConverter() {
   const [from, setFrom] = useState<DataFormat>('json')
   const [to, setTo] = useState<DataFormat>('yaml')
   const [input, setInput] = useState(SAMPLE)
-  const [output, setOutput] = useState('')
+  const [output, setOutput] = useState<{ text: string; format: DataFormat } | null>(null)
+  const conversion = useRef(0)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const [copied, copy] = useCopy()
@@ -29,38 +30,51 @@ export default function DataConverter() {
   const [aiErr, setAiErr] = useState('')
   const abort = useRef<AbortController | null>(null)
 
+  const invalidateResult = () => {
+    conversion.current++
+    setOutput(null)
+    setErr('')
+    setBusy(false)
+  }
+
   const run = useCallback(async () => {
+    const request = ++conversion.current
+    setOutput(null)
     setErr('')
     setBusy(true)
     try {
-      setOutput(await convertData(input, from, to))
+      const text = await convertData(input, from, to)
+      if (request === conversion.current) setOutput({ text, format: to })
     } catch (e) {
-      setOutput('')
-      setErr((e as Error).message || String(e))
+      if (request === conversion.current) setErr((e as Error).message || String(e))
     } finally {
-      setBusy(false)
+      if (request === conversion.current) setBusy(false)
     }
   }, [input, from, to])
+
+  useEffect(() => () => { conversion.current++ }, [])
 
   useEffect(() => {
     const el = dropRef.current
     if (!el) return
     return onDropZone(el, async (files) => {
       if (!files[0]) return
-      setInput(await readAsText(files[0]))
+      const text = await readAsText(files[0])
+      invalidateResult()
+      setInput(text)
     })
   }, [])
 
   const swap = () => {
     setFrom(to)
     setTo(from)
-    setInput(output || input)
-    setOutput('')
+    setInput(output?.text || input)
+    invalidateResult()
   }
 
   const download = () => {
-    if (!output) return
-    downloadBlob(new Blob([output], { type: 'text/plain' }), `converted.${EXT[to]}`)
+    if (!output?.text) return
+    downloadBlob(new Blob([output.text], { type: 'text/plain' }), `converted.${EXT[output.format]}`)
   }
 
   const ai = async (kind: 'explain' | 'schema') => {
@@ -83,7 +97,7 @@ export default function DataConverter() {
     <div>
       <div className="controls">
         <Label htmlFor="fromFmt">From</Label>
-        <NativeSelect id="fromFmt" value={from} onChange={(e) => setFrom(e.target.value as DataFormat)}>
+        <NativeSelect id="fromFmt" value={from} onChange={(e) => { invalidateResult(); setFrom(e.target.value as DataFormat) }}>
           {FORMATS.map((f) => (
             <NativeSelectOption key={f} value={f}>
               {FORMAT_LABELS[f]}
@@ -91,7 +105,7 @@ export default function DataConverter() {
           ))}
         </NativeSelect>
         <Label htmlFor="toFmt">To</Label>
-        <NativeSelect id="toFmt" value={to} onChange={(e) => setTo(e.target.value as DataFormat)}>
+        <NativeSelect id="toFmt" value={to} onChange={(e) => { invalidateResult(); setTo(e.target.value as DataFormat) }}>
           {FORMATS.map((f) => (
             <NativeSelectOption key={f} value={f}>
               {FORMAT_LABELS[f]}
@@ -108,7 +122,7 @@ export default function DataConverter() {
         <div className="pane">
           <div className="pane__head">
             <span className="pane__label">Source · {FORMAT_LABELS[from]}</span>
-            <Button type="button" variant="outline" size="sm" onClick={() => setInput('')}>
+            <Button type="button" variant="outline" size="sm" onClick={() => { invalidateResult(); setInput('') }}>
               Clear
             </Button>
           </div>
@@ -117,7 +131,7 @@ export default function DataConverter() {
             className="min-h-80 font-mono"
             value={input}
             spellCheck={false}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => { invalidateResult(); setInput(e.target.value) }}
             placeholder={`Paste ${FORMAT_LABELS[from]} or drop a file…`}
             aria-label="Source data"
           />
@@ -129,19 +143,19 @@ export default function DataConverter() {
 
         <div className="pane">
           <div className="pane__head">
-            <span className="pane__label">Result · {FORMAT_LABELS[to]}</span>
+            <span className="pane__label">Result · {FORMAT_LABELS[output?.format ?? to]}</span>
             <span style={{ display: 'flex', gap: '0.5rem' }}>
-              <Button type="button" variant="outline" size="sm" onClick={() => copy(output)} disabled={!output}>
+              <Button type="button" variant="outline" size="sm" onClick={() => copy(output?.text ?? '')} disabled={!output?.text}>
                 {copied ? '✓ Copied' : 'Copy'}
               </Button>
-              <Button type="button" variant="outline" size="sm" onClick={download} disabled={!output}>
+              <Button type="button" variant="outline" size="sm" onClick={download} disabled={!output?.text}>
                 Download
               </Button>
             </span>
           </div>
           <Textarea
             className="min-h-80 bg-muted font-mono"
-            value={output}
+            value={output?.text ?? ''}
             readOnly
             spellCheck={false}
             placeholder="Result appears here…"

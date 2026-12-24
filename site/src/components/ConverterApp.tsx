@@ -38,7 +38,7 @@ export default function ConverterApp() {
             </TabsTrigger>
           ))}
         </TabsList>
-        <Card className="mt-4 overflow-x-auto">
+        <Card className="mt-4 min-w-0">
           <CardContent>
             <TabsContent value="data">
               <DataConverter />

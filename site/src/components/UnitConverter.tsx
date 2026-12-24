@@ -78,7 +78,7 @@ export default function UnitConverter() {
       {isNaN(num) ? (
         <Alert variant="destructive">Enter a number.</Alert>
       ) : (
-        <div className="grid">
+        <div className="result-grid">
           {results.map((r) => (
             <CopyTile key={r.id} label={r.label} value={fmt(r.out)} onCopy={copy} />
           ))}

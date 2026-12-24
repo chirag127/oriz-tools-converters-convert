@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-tools-converters-convert knowledge"
 description: "Repository scope, commands, and navigation for oriz-tools-converters-convert within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-tools-converters-convert knowledge

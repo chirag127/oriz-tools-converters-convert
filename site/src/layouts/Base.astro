@@ -4,7 +4,7 @@ import '../styles/app.css'
 import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro'
 import Footer from '@chirag127/oriz-shell/Footer.astro'
 import Header from '@chirag127/oriz-shell/Header.astro'
-import Sidebar from '../components/ConvertSidebar.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
 import { TOOLS } from '../lib/tools'
 
 interface Props {
@@ -31,6 +31,20 @@ const jsonLd = [
 ]
 const tools = TOOLS.map((t) => ({ label: t.label, href: `/#${t.id}` }))
 const nav = [{ label: 'Converters', href: '/#data' }]
+const sidebar = {
+  label: 'Converter navigation',
+  groups: [
+    {
+      label: 'Convert',
+      items: [
+        ...nav,
+        { label: 'Unit converter', href: '/units/' },
+        { label: 'Word counter', href: '/word-counter/' },
+      ],
+    },
+    { label: 'Oriz', items: [{ label: 'All tools', href: 'https://oriz.in' }] },
+  ],
+}
 ---
 <BaseLayout title={title} description={description} siteName="Oriz Convert" siteUrl="https://convert.oriz.in" jsonLd={jsonLd}>
   <Fragment slot="head">
@@ -46,10 +60,8 @@ const nav = [{ label: 'Converters', href: '/#data' }]
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline src="/registerSW.js"></script>
   </Fragment>
-  <Header slot="header" name="Oriz Convert" homeHref="/" badge="CNV" section="Convert" nav={nav} tools={tools} />
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
-    <Sidebar />
-    <article class="min-w-0 flex-1"><slot /></article>
-  </div>
+  <Header slot="header" name="Oriz Convert" homeHref="/" section="Convert" nav={nav} tools={tools} sidebar={sidebar} />
+  <Sidebar slot="sidebar" {...sidebar} />
+  <article class="converter-content mx-auto w-full min-w-0 max-w-7xl"><slot /></article>
   <Footer slot="footer" name="Oriz Convert" blurb="Convert data, units, number bases and colors in your browser. No upload, no signup." sectionTitle="Convert" links={nav} toolsTitle="Converters" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-convert' }]} credit="100% client-side." />
 </BaseLayout>

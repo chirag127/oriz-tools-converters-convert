@@ -1,6 +1,2 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
-
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
-code, kbd, samp, pre { font-family: var(--font-mono); }
+@import '@chirag127/oriz-shell/shell.css';

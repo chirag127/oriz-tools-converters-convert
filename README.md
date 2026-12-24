@@ -2,7 +2,7 @@
 
 > A universal converter that runs entirely in your browser — CSV/JSON/YAML/XML, units, number bases, and color formats. No upload, no signup.
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-convert?style=social)](https://github.com/chirag127/oriz-convert/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-convert)](https://github.com/chirag127/oriz-convert/commits/main)
 [![Deploy](https://github.com/chirag127/oriz-convert/actions/workflows/deploy.yml/badge.svg)](https://github.com/chirag127/oriz-convert/actions/workflows/deploy.yml)
@@ -123,7 +123,7 @@ Issues and PRs welcome. Keep every conversion client-side and dynamically import
 
 ## License
 
-[AGPL-3.0-or-later](./LICENSE) © Chirag Singhal
+[MIT](./LICENSE) © Chirag Singhal
 
 ## Author
 

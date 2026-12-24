@@ -33,4 +33,23 @@ describe('color', () => {
   it('rejects junk', () => {
     expect(() => parseColor('not-a-color')).toThrow()
   })
+
+  it.each([
+    'rgb(1,2)', 'rgb(nope,0,0)', 'rgb(1x,2,3)', 'rgb(1,2,3,4,5)',
+    'rgb(1,,2,3)', 'rgb(1,2,3,)', 'rgb(1e999,0,0)', 'rgba(1,2,3,nope)',
+    'hsl(0,100%)', 'hsl(0,100junk,50%)', 'hsl(nope,100%,50%)',
+    'hsla(0,100%,50%,Infinity)', 'hsl(0,100%,50%,1,2)',
+  ])('rejects malformed functional color %s', (input) => {
+    expect(() => convertColor(input)).toThrow()
+  })
+
+  it.each([
+    ['rgba(255, 0, 0, 0.5)', '#ff000080'],
+    ['rgb(255 0 0 / .5)', '#ff000080'],
+    ['hsla(0, 100%, 50%, .5)', '#ff000080'],
+    ['hsl(0 100% 50% / .5)', '#ff000080'],
+    ['rgb(2.55e2, 0, 0)', '#ff0000'],
+  ])('preserves valid functional color %s', (input, hex) => {
+    expect(convertColor(input).hex).toBe(hex)
+  })
 })

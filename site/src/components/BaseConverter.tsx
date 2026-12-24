@@ -61,7 +61,7 @@ export default function BaseConverter() {
         </Alert>
       )}
       {result?.ok && (
-        <div className="grid">
+        <div className="result-grid">
           {rows.map((r) => (
             <CopyTile key={r.k} label={r.k} value={r.v} onCopy={copy} />
           ))}

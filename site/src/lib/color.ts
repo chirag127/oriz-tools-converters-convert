@@ -20,21 +20,44 @@ export function parseColor(input: string): RGB {
   if (hex) return hexToRgb(hex[1])
   const rgb = s.match(/^rgba?\(([^)]+)\)$/)
   if (rgb) {
-    const parts = rgb[1].split(/[,\s/]+/).filter(Boolean)
-    const [r, g, b] = parts.slice(0, 3).map((p) => clampInt(parseFloat(p)))
-    const a = parts[3] != null ? clamp01(parseFloat(parts[3])) : 1
+    const parts = functionalChannels(rgb[1], false)
+    const [r, g, b] = parts.slice(0, 3).map(clampInt)
+    const a = parts[3] != null ? clamp01(parts[3]) : 1
     return { r, g, b, a }
   }
   const hsl = s.match(/^hsla?\(([^)]+)\)$/)
   if (hsl) {
-    const parts = hsl[1].split(/[,\s/]+/).filter(Boolean)
-    const h = parseFloat(parts[0])
-    const sp = parseFloat(parts[1]) / 100
-    const lp = parseFloat(parts[2]) / 100
-    const a = parts[3] != null ? clamp01(parseFloat(parts[3])) : 1
+    const parts = functionalChannels(hsl[1], true)
+    const h = parts[0]
+    const sp = parts[1] / 100
+    const lp = parts[2] / 100
+    const a = parts[3] != null ? clamp01(parts[3]) : 1
     return { ...hslToRgb({ h, s: sp, l: lp, a }), a }
   }
   throw new Error(`unrecognized color: "${input}"`)
+}
+
+function functionalChannels(body: string, hsl: boolean): number[] {
+  let parts: string[]
+  if (body.includes(',')) {
+    parts = body.split(',').map((part) => part.trim())
+  } else {
+    const [channels, alpha, ...extra] = body.split('/')
+    if (extra.length) throw new Error('invalid color components')
+    parts = channels.trim().split(/\s+/)
+    if (parts.length !== 3) throw new Error('invalid color components')
+    if (alpha !== undefined) parts.push(alpha.trim())
+  }
+  if (parts.length !== 3 && parts.length !== 4) throw new Error('invalid color components')
+  return parts.map((part, index) => {
+    const token = hsl && (index === 1 || index === 2) ? part.replace(/%$/, '') : part
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/.test(token)) {
+      throw new Error('invalid color components')
+    }
+    const value = Number(token)
+    if (!Number.isFinite(value)) throw new Error('invalid color components')
+    return value
+  })
 }
 
 function hexToRgb(h: string): RGB {

@@ -50,7 +50,7 @@ export default function ColorConverter() {
         </Alert>
       )}
       {result?.ok && (
-        <div className="grid">
+        <div className="result-grid">
           <Card size="sm">
             <CardContent>
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Swatch</span>
