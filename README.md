@@ -14,10 +14,10 @@ Everyday conversions — reshape a CSV into JSON, read a config in YAML instead 
 
 ## Links
 
-- **Live app:** https://convert.oriz.in
+- **Live app:** https://oriz.in/apps/convert/
 - **Info / landing page:** https://chirag127.github.io/oriz-convert/
 - **Repo:** https://github.com/chirag127/oriz-convert
-- **llms.txt:** https://convert.oriz.in/llms.txt
+- **llms.txt:** https://oriz.in/apps/convert/llms.txt
 
 ⭐ If this is useful, please **star the repo** — it helps others find it.
 

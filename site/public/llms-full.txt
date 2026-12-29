@@ -1,12 +1,12 @@
 # oriz Convert — Universal Converter
 
-> Full text content of https://convert.oriz.in, as clean markdown for LLM/agent ingestion. For humans, use the live app.
+> Full text content of https://oriz.in/apps/convert/, as clean markdown for LLM/agent ingestion. For humans, use the live app.
 
 ## Summary
 
 oriz Convert is a free universal converter that runs entirely in your browser. It transmutes structured data between CSV, JSON, YAML, and XML; converts physical units; converts number bases; and converts color formats. No upload, no signup, nothing stored — every conversion runs on your machine. An optional AI feature can describe a pasted dataset or infer a JSON Schema, powered by a keyless multi-provider AI package; it is never required and core conversion works even when AI is unavailable.
 
-- Live app: https://convert.oriz.in
+- Live app: https://oriz.in/apps/convert/
 - Source: https://github.com/chirag127/oriz-convert
 - License: MIT
 - Author: Chirag Singhal
@@ -79,7 +79,7 @@ Convert between color formats with alpha support and a live preview.
 - Astro (static output) + React 19 islands + Tailwind CSS v4.
 - Shared atomic packages: `@chirag127/oz-ai` (keyless AI), `@chirag127/oz-file` (drop/read/download helpers), `@chirag127/oz-tokens-base` (design tokens), `@chirag127/oz-chrome` (shell/chrome).
 - Parsers: `js-yaml`, `papaparse`, `fast-xml-parser` — dynamically imported per feature.
-- Hosting: Cloudflare Pages. Domain: convert.oriz.in.
+- Hosting: Cloudflare Pages. Domain: oriz.in/apps/convert/.
 
 ## Privacy
 

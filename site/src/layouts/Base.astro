@@ -15,7 +15,9 @@ const {
   title = 'oriz Convert — Free Online Converter: CSV, JSON, YAML, XML, Units, Colors (no signup)',
   description = 'Free online converter — CSV, JSON, YAML, XML, units, number bases and color formats. 100% in your browser, no upload, no signup. Instant, private, keyless.',
 } = Astro.props
-const ogImage = new URL('/screenshots/desktop.png', Astro.site).href
+const base = import.meta.env.BASE_URL
+const siteUrl = new URL(base, Astro.site).href
+const ogImage = new URL(`${base}screenshots/desktop.png`, Astro.site).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -23,14 +25,14 @@ const jsonLd = [
     name: 'oriz Convert',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
-    url: 'https://convert.oriz.in',
+    url: siteUrl,
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: 'Chirag Singhal' },
   },
 ]
-const tools = TOOLS.map((t) => ({ label: t.label, href: `/#${t.id}` }))
-const nav = [{ label: 'Converters', href: '/#data' }]
+const tools = TOOLS.map((t) => ({ label: t.label, href: `${base}#${t.id}` }))
+const nav = [{ label: 'Converters', href: `${base}#data` }]
 const sidebar = {
   label: 'Converter navigation',
   groups: [
@@ -38,15 +40,15 @@ const sidebar = {
       label: 'Convert',
       items: [
         ...nav,
-        { label: 'Unit converter', href: '/units/' },
-        { label: 'Word counter', href: '/word-counter/' },
+        { label: 'Unit converter', href: `${base}units/` },
+        { label: 'Word counter', href: `${base}word-counter/` },
       ],
     },
     { label: 'Oriz', items: [{ label: 'All tools', href: 'https://oriz.in' }] },
   ],
 }
 ---
-<BaseLayout title={title} description={description} siteName="Oriz Convert" siteUrl="https://convert.oriz.in" jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} siteName="Oriz Convert" siteUrl={siteUrl} jsonLd={jsonLd}>
   <Fragment slot="head">
     <meta name="robots" content="index, follow" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -54,13 +56,13 @@ const sidebar = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta property="og:image" content={ogImage} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline src="/registerSW.js"></script>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}icons/icon-192.png`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <script is:inline src={`${base}registerSW.js`}></script>
   </Fragment>
-  <Header slot="header" name="Oriz Convert" homeHref="/" section="Convert" nav={nav} tools={tools} sidebar={sidebar} />
+  <Header slot="header" name="Oriz Convert" homeHref={base} section="Convert" nav={nav} tools={tools} sidebar={sidebar} />
   <Sidebar slot="sidebar" {...sidebar} />
   <article class="converter-content mx-auto w-full min-w-0 max-w-7xl"><slot /></article>
   <Footer slot="footer" name="Oriz Convert" blurb="Convert data, units, number bases and colors in your browser. No upload, no signup." sectionTitle="Convert" links={nav} toolsTitle="Converters" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-convert' }]} credit="100% client-side." />

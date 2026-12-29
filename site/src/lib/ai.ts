@@ -1,9 +1,18 @@
-/** Optional AI polish over oz-ai. Never required — core features work if this throws. */
-import { complete } from '@chirag127/oz-ai'
+/** Optional AI polish over Oriz AI. Never required — core features work if this throws. */
+import { createAiClient } from '@chirag127/oriz-ai'
 
-/** One chat turn through the oz-ai provider chain. Personal data stays off logging tiers. */
+const ai = createAiClient()
+
+/** One chat turn through the Oriz AI provider chain. Personal data stays off logging tiers. */
 async function ask(system: string, prompt: string, signal?: AbortSignal): Promise<string> {
-  return complete(prompt, { system, signal })
+  return ai.chat({
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: prompt },
+    ],
+    signal,
+    privacy: 'no-log',
+  }).text
 }
 
 /** Explain a pasted dataset in plain language. */

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://convert.oriz.in/sitemap-index.xml
+Sitemap: https://oriz.in/apps/convert/sitemap-index.xml

@@ -6,19 +6,28 @@
     <title>About oriz Convert — Universal Converter (CSV/JSON/YAML/XML, units, bases, colors)</title>
     <meta
       name="description"
-      content="About oriz Convert: a free, 100% client-side universal converter for CSV, JSON, YAML, XML, units, number bases, and colors. No upload, no signup. This is the project info page — the live tool is at convert.oriz.in."
+      content="About oriz Convert: a free, 100% client-side universal converter for CSV, JSON, YAML, XML, units, number bases, and colors. No upload, no signup. This is the project info page — the live tool is at oriz.in/apps/convert/."
     />
     <link rel="canonical" href="https://chirag127.github.io/oriz-convert/" />
     <meta property="og:title" content="About oriz Convert" />
-    <meta property="og:description" content="Project info page for oriz Convert — a free client-only universal converter. Live app at convert.oriz.in." />
+    <meta property="og:description" content="Project info page for oriz Convert — a free client-only universal converter. Live app at oriz.in/apps/convert/." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://chirag127.github.io/oriz-convert/" />
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -49,13 +58,13 @@
       <p class="lede">
         Universal converter — CSV / JSON / YAML / XML, units, number bases, and color formats. This is the
         <strong>about</strong> page for the project. The live tool runs at
-        <a href="https://convert.oriz.in">convert.oriz.in</a>.
+        <a href="https://oriz.in/apps/convert/">oriz.in/apps/convert/</a>.
       </p>
 
       <div class="links">
-        <a class="btn btn--primary" href="https://convert.oriz.in">Open the live app →</a>
+        <a class="btn btn--primary" href="https://oriz.in/apps/convert/">Open the live app →</a>
         <a class="btn" href="https://github.com/chirag127/oriz-convert">Source code</a>
-        <a class="btn" href="https://convert.oriz.in/llms.txt">llms.txt</a>
+        <a class="btn" href="https://oriz.in/apps/convert/llms.txt">llms.txt</a>
       </div>
 
       <h2>What it is</h2>
@@ -86,14 +95,14 @@
         <p class="note">
           This page is intentionally plain — it is not the app. It describes the project and links to the live tool.
           For LLMs and agents, machine-readable summaries live at
-          <a href="https://convert.oriz.in/llms.txt">/llms.txt</a> and
-          <a href="https://convert.oriz.in/llms-full.txt">/llms-full.txt</a>.
+          <a href="https://oriz.in/apps/convert/llms.txt">/llms.txt</a> and
+          <a href="https://oriz.in/apps/convert/llms-full.txt">/llms-full.txt</a>.
         </p>
       </div>
 
       <footer>
         MIT © Chirag Singhal ·
-        <a href="https://convert.oriz.in">convert.oriz.in</a> ·
+        <a href="https://oriz.in/apps/convert/">oriz.in/apps/convert/</a> ·
         <a href="https://github.com/chirag127/oriz-convert">GitHub</a>
       </footer>
     </main>

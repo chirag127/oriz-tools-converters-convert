@@ -2,14 +2,14 @@
 
 > Free universal converter that runs 100% in your browser — no upload, no signup, nothing stored. Transmute structured data (CSV, JSON, YAML, XML), physical units, number bases, and color formats instantly. Optional keyless AI can describe a dataset or infer a JSON Schema.
 
-Live app: https://convert.oriz.in — static Astro site with React 19 islands. All conversion is client-side; parsers load on demand. Optional AI via the shared `@chirag127/oz-ai` package (g4f multi-provider failover, no API key); core conversion works even when AI is down.
+Live app: https://oriz.in/apps/convert/ — static Astro site with React 19 islands. All conversion is client-side; parsers load on demand. Optional AI via the shared `@chirag127/oz-ai` package (g4f multi-provider failover, no API key); core conversion works even when AI is down.
 
 ## Tools
 
-- [Data formats](https://convert.oriz.in/): CSV ⇌ JSON ⇌ YAML ⇌ XML in any direction — paste text or drag-drop a file, copy or download the result.
-- [Units](https://convert.oriz.in/): length, mass, temperature, and data-size conversion — one value converts to every unit in the category at once.
-- [Number bases](https://convert.oriz.in/): binary / octal / decimal / hex / base-2..36, arbitrary-precision via BigInt; accepts `0x`, `0b`, `0o` prefixes.
-- [Color](https://convert.oriz.in/): HEX ⇌ RGB ⇌ HSL with alpha, live swatch, native color picker.
+- [Data formats](https://oriz.in/apps/convert/): CSV ⇌ JSON ⇌ YAML ⇌ XML in any direction — paste text or drag-drop a file, copy or download the result.
+- [Units](https://oriz.in/apps/convert/): length, mass, temperature, and data-size conversion — one value converts to every unit in the category at once.
+- [Number bases](https://oriz.in/apps/convert/): binary / octal / decimal / hex / base-2..36, arbitrary-precision via BigInt; accepts `0x`, `0b`, `0o` prefixes.
+- [Color](https://oriz.in/apps/convert/): HEX ⇌ RGB ⇌ HSL with alpha, live swatch, native color picker.
 
 ## AI (optional, keyless)
 
@@ -20,4 +20,4 @@ Live app: https://convert.oriz.in — static Astro site with React 19 islands. A
 
 - [About / info page](https://chirag127.github.io/oriz-convert/): what oriz Convert is, features, and tech.
 - [Source code](https://github.com/chirag127/oriz-convert): MIT-licensed, on GitHub.
-- [Full LLM text](https://convert.oriz.in/llms-full.txt): complete site content as clean markdown for AI ingestion.
+- [Full LLM text](https://oriz.in/apps/convert/llms-full.txt): complete site content as clean markdown for AI ingestion.

@@ -6,13 +6,15 @@ import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 
 // https://astro.build
 export default defineConfig({
-  site: 'https://convert.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/convert/',
   output: 'static',
   integrations: [
     react(),
     sitemap(),
     AstroPWA({
       registerType: 'autoUpdate',
+      scope: '/apps/convert/',
       injectRegister: 'auto',
       // generateSW globPatterns already includes the manifest and icons.
       includeManifest: false,
@@ -21,9 +23,9 @@ export default defineConfig({
       manifest: {
         name: 'oriz Convert',
         short_name: 'Convert',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/convert/',
+        start_url: '/apps/convert/',
+        scope: '/apps/convert/',
         display: 'standalone',
         orientation: 'any',
         lang: 'en',
@@ -33,21 +35,23 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#ffffff',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/apps/convert/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/apps/convert/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
+          { src: '/apps/convert/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+          { src: '/apps/convert/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/apps/convert/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/apps/convert/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         screenshots: [
-          { src: '/screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Convert — desktop' },
-          { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Convert — mobile' },
+          { src: '/apps/convert/screenshots/desktop.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'oriz Convert — desktop' },
+          { src: '/apps/convert/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Convert — mobile' },
         ],
       },
       generateSW: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/convert/',
+        navigateFallbackAllowlist: [/^\/apps\/convert\//],
+        navigateFallbackDenylist: [/^\/apps\/convert\/api(?:\/|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,
