@@ -51,13 +51,13 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/apps/convert/',
         navigateFallbackAllowlist: [/^\/apps\/convert\//],
-        navigateFallbackDenylist: [/^\/apps\/convert\/api(?:\/|$)/],
+        navigateFallbackDenylist: [/^\/apps\/convert\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'ai-pollinations',
+              cacheName: 'oriz-app-convert-ai-pollinations',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
@@ -67,7 +67,7 @@ export default defineConfig({
             urlPattern: /^https:\/\/([a-z0-9-]+\.)?g4f\.(dev|icu)\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'ai-g4f',
+              cacheName: 'oriz-app-convert-ai-g4f',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
