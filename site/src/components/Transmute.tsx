@@ -1,4 +1,4 @@
-import { Button } from '@chirag127/oriz-shell'
+import { Button } from '@chirag127/oriz-ui'
 import { useState } from 'react'
 
 export function TransmuteButton({ busy, onClick, title }: { busy: boolean; onClick: () => void; title: string }) {

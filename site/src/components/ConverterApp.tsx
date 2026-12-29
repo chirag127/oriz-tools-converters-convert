@@ -1,4 +1,4 @@
-import { Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-shell'
+import { Card, CardContent, Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui'
 import { useEffect, useState } from 'react'
 import { TOOLS, type ToolId } from '../lib/tools'
 import BaseConverter from './BaseConverter'

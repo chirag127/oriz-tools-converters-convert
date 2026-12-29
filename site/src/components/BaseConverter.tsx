@@ -1,4 +1,4 @@
-import { Alert, Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell'
+import { Alert, Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui'
 import { useMemo, useState } from 'react'
 import { convertBases } from '../lib/bases'
 import { CopyTile, useCopy } from './Transmute'

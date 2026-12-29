@@ -1,4 +1,4 @@
-import { Alert, Button, Card, CardContent, Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell'
+import { Alert, Button, Card, CardContent, Input, Label, NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui'
 import { useMemo, useState } from 'react'
 import { CATEGORIES, convert, formatNumber, getCategory, type CategoryId } from './units'
 

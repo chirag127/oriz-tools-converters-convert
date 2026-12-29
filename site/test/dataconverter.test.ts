@@ -32,7 +32,7 @@ vi.mock('react', async (original) => ({
   useCallback: (callback: unknown) => callback,
   useEffect: () => {},
 }))
-vi.mock('@chirag127/oriz-shell', () => ({
+vi.mock('@chirag127/oriz-ui', () => ({
   Alert: 'Alert', Button: 'Button', Card: 'Card', CardContent: 'CardContent',
   Label: 'Label', NativeSelect: 'NativeSelect', NativeSelectOption: 'NativeSelectOption', Textarea: 'Textarea',
 }))

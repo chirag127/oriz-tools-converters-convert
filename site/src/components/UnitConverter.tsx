@@ -7,7 +7,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from '@chirag127/oriz-shell'
+} from '@chirag127/oriz-ui'
 import { useMemo, useState } from 'react'
 import { convertTemp, convertUnit, TEMP_UNITS, UNITS, type UnitCategory } from '../lib/units'
 import { CopyTile, useCopy } from './Transmute'

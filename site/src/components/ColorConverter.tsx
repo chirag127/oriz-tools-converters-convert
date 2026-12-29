@@ -1,4 +1,4 @@
-import { Alert, Card, CardContent, Input, Label } from '@chirag127/oriz-shell'
+import { Alert, Card, CardContent, Input, Label } from '@chirag127/oriz-ui'
 import { useMemo, useState } from 'react'
 import { convertColor } from '../lib/color'
 import { CopyTile, useCopy } from './Transmute'

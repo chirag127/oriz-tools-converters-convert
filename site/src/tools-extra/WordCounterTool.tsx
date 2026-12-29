@@ -1,4 +1,4 @@
-import { Button, Card, CardContent, Input, Label, Textarea } from '@chirag127/oriz-shell'
+import { Button, Card, CardContent, Input, Label, Textarea } from '@chirag127/oriz-ui'
 import { useMemo, useState } from 'react'
 import { analyze, remaining, topKeywords } from './wordcount'
 

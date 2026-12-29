@@ -1,4 +1,4 @@
-import { Alert, Button, Card, CardContent, Label, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-shell'
+import { Alert, Button, Card, CardContent, Label, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { onDropZone, downloadBlob, formatBytes, readAsText } from '@chirag127/oz-file'
 import { convertData, FORMAT_LABELS, type DataFormat } from '../lib/dataformats'

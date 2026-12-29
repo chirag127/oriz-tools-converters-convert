@@ -1,4 +1,4 @@
-/* oriz-convert layout helpers. Controls come from the shadcn components in @chirag127/oriz-shell. */
+/* oriz-convert layout helpers. Controls come from the shadcn components in @chirag127/oriz-ui. */
 
 .converter-content { overflow-wrap: anywhere; }
 .converter-content h1 { text-wrap: balance; }
