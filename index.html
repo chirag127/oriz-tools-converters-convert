@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About oriz Convert — Universal Converter (CSV/JSON/YAML/XML, units, bases, colors)</title>
+    <meta
+      name="description"
+      content="About oriz Convert: a free, 100% client-side universal converter for CSV, JSON, YAML, XML, units, number bases, and colors. No upload, no signup. This is the project info page — the live tool is at oriz.in/apps/convert/."
+    />
+    <link rel="canonical" href="https://chirag127.github.io/oriz-convert/" />
+    <meta property="og:title" content="About oriz Convert" />
+    <meta property="og:description" content="Project info page for oriz Convert — a free client-only universal converter. Live app at oriz.in/apps/convert/." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chirag127.github.io/oriz-convert/" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+  </head>
+  <body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+    <main id="main" tabindex="-1" class="oriz-page oriz-reading">
+      <span class="badge">Project info · about this site</span>
+      <h1>oriz Convert</h1>
+      <p class="lede">
+        Universal converter — CSV / JSON / YAML / XML, units, number bases, and color formats. This is the
+        <strong>about</strong> page for the project. The live tool runs at
+        <a href="https://oriz.in/apps/convert/">oriz.in/apps/convert/</a>.
+      </p>
+
+      <div class="links">
+        <a class="btn btn--primary" href="https://oriz.in/apps/convert/">Open the live app →</a>
+        <a class="btn" href="https://github.com/chirag127/oriz-convert">Source code</a>
+        <a class="btn" href="https://oriz.in/apps/convert/llms.txt">llms.txt</a>
+      </div>
+
+      <h2>What it is</h2>
+      <p>
+        A free, single-purpose converter that transmutes structured data between CSV, JSON, YAML, and XML;
+        converts physical units; converts number bases; and converts color formats. Core conversion runs in your
+        browser. Optional AI sends selected input to external providers.
+      </p>
+
+      <h2>Key features</h2>
+      <ul>
+        <li><strong>Data formats</strong> — CSV ⇌ JSON ⇌ YAML ⇌ XML, any direction; drag-drop a file or paste.</li>
+        <li><strong>Units</strong> — length, mass, temperature, and data size; one value converts to every unit at once.</li>
+        <li><strong>Number bases</strong> — binary / octal / decimal / hex / base-2..36, arbitrary precision (BigInt), <code>0x</code>/<code>0b</code>/<code>0o</code> prefixes.</li>
+        <li><strong>Color</strong> — HEX ⇌ RGB ⇌ HSL with alpha, live swatch, native picker.</li>
+        <li><strong>Optional AI</strong> — describe a dataset or infer a JSON Schema; keyless, degrades gracefully.</li>
+      </ul>
+
+      <h2>Tech</h2>
+      <ul>
+        <li>Client-only <strong>Astro</strong> static site with React 19 islands.</li>
+        <li>Optional AI via <code>@chirag127/oz-ai</code> (g4f multi-provider failover, no API key).</li>
+        <li><strong>PWA-installable</strong> with offline support.</li>
+        <li><strong>Local conversion</strong> — no upload or signup for core tools; optional AI sends selected input to external providers.</li>
+      </ul>
+
+      <div class="oriz-card">
+        <p class="note">
+          This page is intentionally plain — it is not the app. It describes the project and links to the live tool.
+          For LLMs and agents, machine-readable summaries live at
+          <a href="https://oriz.in/apps/convert/llms.txt">/llms.txt</a> and
+          <a href="https://oriz.in/apps/convert/llms-full.txt">/llms-full.txt</a>.
+        </p>
+      </div>
+
+      <footer>
+        MIT © Chirag Singhal ·
+        <a href="https://oriz.in/apps/convert/">oriz.in/apps/convert/</a> ·
+        <a href="https://github.com/chirag127/oriz-convert">GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>
