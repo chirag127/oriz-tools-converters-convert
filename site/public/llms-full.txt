@@ -4,7 +4,7 @@
 
 ## Summary
 
-oriz Convert is a free universal converter that runs entirely in your browser. It transmutes structured data between CSV, JSON, YAML, and XML; converts physical units; converts number bases; and converts color formats. No upload, no signup, nothing stored — every conversion runs on your machine. An optional AI feature can describe a pasted dataset or infer a JSON Schema, powered by a keyless multi-provider AI package; it is never required and core conversion works even when AI is unavailable.
+oriz Convert is a free universal converter. Core conversions between CSV, JSON, YAML and XML, units, number bases and colors run locally without signup. Optional AI can describe a dataset or infer a JSON Schema by sending selected input to external providers; core conversion works without it.
 
 - Live app: https://oriz.in/apps/convert/
 - Source: https://github.com/chirag127/oriz-convert
@@ -13,7 +13,7 @@ oriz Convert is a free universal converter that runs entirely in your browser. I
 
 ## Hero
 
-Transmutation Lab. Free online converter. CSV, JSON, YAML, XML, units, number bases and color formats — converted instantly in your browser. No upload, no signup, nothing stored. Everything runs on your machine.
+Free online converter for CSV, JSON, YAML, XML, units, number bases and colors. Core conversions run in the browser. Optional AI sends selected input to external providers.
 
 ## Tool: Data formats (CSV / JSON / YAML / XML)
 
@@ -22,6 +22,7 @@ Convert structured data between CSV, JSON, YAML, and XML in any direction. Paste
 - Supported formats: JSON, YAML, CSV, XML.
 - Any-direction conversion (e.g. CSV → JSON, YAML → XML, XML → CSV).
 - CSV parsing uses a header row with dynamic typing; empty lines skipped.
+- Raw CSV preserves values but formula-like cells or headers can execute when opened in a spreadsheet. Spreadsheet-safe CSV prefixes formula-like cells and headers, changing those values.
 - Heavy parsers (`js-yaml`, `papaparse`, `fast-xml-parser`) load on demand only when their format is used, so first paint ships minimal JavaScript.
 - Errors are reported inline (e.g. the first parser error message) without crashing the app.
 
@@ -29,7 +30,8 @@ Convert structured data between CSV, JSON, YAML, and XML in any direction. Paste
 
 - Describe dataset: returns 3–5 short bullet points — what the data represents, its fields and types, row count if tabular, and one notable observation.
 - Infer JSON Schema: returns a draft-07 JSON Schema inferred from the sample, schema only, no prose.
-- AI is optional and keyless; if it is unavailable the UI says so and core conversion continues to work.
+- AI is optional and keyless; selected input is sent to an external provider. Providers are selected for their no-log classification, but their handling cannot be independently guaranteed. Avoid sensitive data.
+- If AI is unavailable the UI says so and core conversion continues to work.
 
 ## Tool: Units
 
@@ -68,7 +70,7 @@ Convert between color formats with alpha support and a live preview.
 ## FAQ
 
 - Is it free? Yes, completely free, no signup, no account.
-- Is my data uploaded? No. All conversion runs in your browser; nothing is sent to a server. The only network request is the optional AI feature you explicitly trigger.
+- Is my data uploaded? Core conversion runs locally. Optional AI sends selected input to an external provider when you request it.
 - Do I need an API key for AI? No. AI uses a keyless multi-provider package (`@chirag127/oz-ai`, g4f failover). If providers are down, AI degrades gracefully and core conversion still works.
 - Can I convert files, not just pasted text? Yes — drag and drop a file into the data converter, or paste text. Results can be copied or downloaded.
 - How large can numbers be for base conversion? Arbitrary — base conversion uses BigInt, so there is no fixed integer size limit.
@@ -83,4 +85,4 @@ Convert between color formats with alpha support and a live preview.
 
 ## Privacy
 
-No backend. No network calls for conversion. Nothing is stored. The single optional outbound request is the AI feature, triggered only when you ask for it.
+Core conversion runs locally without a backend. When requested, optional AI sends selected input to external providers; avoid sensitive data.

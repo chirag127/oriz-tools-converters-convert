@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactElement, ReactNode } from 'react'
 import type * as React from 'react'
 import DataConverter from '../src/components/DataConverter'
-import { convertData } from '../src/lib/dataformats'
+import { convertData, spreadsheetSafeCsv } from '../src/lib/dataformats'
 import { downloadBlob } from '@chirag127/oz-file'
 
 // A hook-state harness exercises the component's own event handlers and async
@@ -42,7 +42,7 @@ vi.mock('@chirag127/oz-file', () => ({
 vi.mock('../src/lib/ai', () => ({ explainData: vi.fn(), inferSchema: vi.fn() }))
 vi.mock('../src/components/Transmute', () => ({ TransmuteButton: 'TransmuteButton', useCopy: () => [false, vi.fn()] }))
 vi.mock('../src/lib/dataformats', () => ({
-  convertData: vi.fn(), FORMAT_LABELS: { json: 'JSON', yaml: 'YAML', csv: 'CSV', xml: 'XML' },
+  convertData: vi.fn(), spreadsheetSafeCsv: vi.fn(), FORMAT_LABELS: { json: 'JSON', yaml: 'YAML', csv: 'CSV', xml: 'XML' },
 }))
 
 type Element = ReactElement<Record<string, any>>
@@ -65,7 +65,9 @@ function render() {
     destination: get((element) => element.props.id === 'toFmt'),
     source: get((element) => element.props['aria-label'] === 'Source data'),
     result: get((element) => element.props['aria-label'] === 'Converted result'),
-    download: get((element) => element.type === 'Button' && element.props.children === 'Download'),
+    download: tree.find((element) => element.type === 'Button' && ['Download', 'Download raw CSV'].includes(element.props.children))?.props,
+    safeDownload: tree.find((element) => element.type === 'Button' && element.props.children === 'Download spreadsheet-safe CSV')?.props,
+    warnings: tree.filter((element) => element.type === 'p').map((element) => element.props.children),
     alerts: tree.filter((element) => element.type === 'Alert'),
   }
 }
@@ -86,6 +88,34 @@ describe('DataConverter result ownership', () => {
     render().destination.onChange({ target: { value: 'xml' } })
     expect(render().result.value).toBe('')
     expect(render().download.disabled).toBe(true)
+  })
+
+  it('offers raw and spreadsheet-safe CSV as distinct downloads', async () => {
+    render().destination.onChange({ target: { value: 'csv' } })
+    vi.mocked(convertData).mockResolvedValueOnce('=header\r\n=1+1')
+    await render().convert.onClick()
+    expect(render().warnings.join(' ')).toContain('may execute formulas')
+    render().download.onClick()
+    expect(await vi.mocked(downloadBlob).mock.calls[0][0].text()).toBe('=header\r\n=1+1')
+    expect(downloadBlob).toHaveBeenLastCalledWith(expect.any(Blob), 'converted.csv')
+    vi.mocked(spreadsheetSafeCsv).mockResolvedValueOnce('"\'=header"\r\n"\'=1+1"')
+    await render().safeDownload.onClick()
+    expect(spreadsheetSafeCsv).toHaveBeenCalledWith('=header\r\n=1+1')
+    expect(downloadBlob).toHaveBeenLastCalledWith(expect.any(Blob), 'converted-spreadsheet-safe.csv')
+    expect(await vi.mocked(downloadBlob).mock.calls[1][0].text()).toBe('"\'=header"\r\n"\'=1+1"')
+  })
+
+  it('does not download a safe CSV after the source changes during preparation', async () => {
+    render().destination.onChange({ target: { value: 'csv' } })
+    vi.mocked(convertData).mockResolvedValueOnce('name\r\n=1+1')
+    await render().convert.onClick()
+    const pendingCsv = deferred()
+    vi.mocked(spreadsheetSafeCsv).mockReturnValueOnce(pendingCsv.promise)
+    const pending = render().safeDownload.onClick()
+    render().source.onChange({ target: { value: 'new data' } })
+    pendingCsv.resolve('name\r\n"\'=1+1"')
+    await pending
+    expect(downloadBlob).not.toHaveBeenCalled()
   })
 
   it('ignores a late success after the destination changes', async () => {

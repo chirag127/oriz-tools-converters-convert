@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { convertData, parseData, serializeData } from '../src/lib/dataformats'
+import Papa from 'papaparse'
+import { convertData, parseData, serializeData, spreadsheetSafeCsv } from '../src/lib/dataformats'
 
 describe('dataformats', () => {
   const obj = [
@@ -18,6 +19,19 @@ describe('dataformats', () => {
     const csv = await convertData(JSON.stringify(obj), 'json', 'csv')
     expect(csv.split(/\r?\n/)[0]).toBe('id,name,moons')
     expect(csv).toContain('1,Earth,1')
+  })
+
+  it('offers a spreadsheet-safe CSV without changing raw conversion, including dangerous headers', async () => {
+    const input = JSON.stringify([{ '=header': '=1+1', normal: ' +cmd', tab: '\tvalue', quoted: 'hello, world', negative: -42 }])
+    const raw = await convertData(input, 'json', 'csv')
+    expect(raw).toContain('=header')
+    expect(raw).toContain('=1+1')
+    const safe = await spreadsheetSafeCsv(raw)
+    expect(Papa.parse<string[]>(safe, { delimiter: ',' }).data).toEqual([
+      ["'=header", 'normal', 'tab', 'quoted', 'negative'],
+      ["'=1+1", "' +cmd", "'\tvalue", 'hello, world', "'-42"],
+    ])
+    expect(raw).not.toContain("'=header")
   })
 
   it('csv to json', async () => {

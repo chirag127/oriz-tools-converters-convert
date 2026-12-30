@@ -51,6 +51,15 @@ export async function serializeData(value: unknown, format: DataFormat): Promise
   }
 }
 
+/** Prepare an existing CSV for spreadsheet use, including formula-like headers. */
+export async function spreadsheetSafeCsv(text: string): Promise<string> {
+  // Keep the CSV parser out of the initial bundle for other conversion formats.
+  const Papa = (await import('papaparse')).default
+  const parsed = Papa.parse<string[]>(text, { delimiter: ',' })
+  if (parsed.errors.length) throw new Error(parsed.errors[0].message)
+  return Papa.unparse(parsed.data, { escapeFormulae: /^[ \t\r\n]*[=+\-@]|^[\t\r\n]/ })
+}
+
 /** Convert text from one format to another. */
 export async function convertData(text: string, from: DataFormat, to: DataFormat): Promise<string> {
   const parsed = await parseData(text, from)

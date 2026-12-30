@@ -19,7 +19,7 @@
     const applyTheme = () => {
       let choice;
       try { choice = localStorage.getItem('theme'); } catch {}
-      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -70,8 +70,8 @@
       <h2>What it is</h2>
       <p>
         A free, single-purpose converter that transmutes structured data between CSV, JSON, YAML, and XML;
-        converts physical units; converts number bases; and converts color formats. Everything happens in your
-        browser — paste text or drop a file, copy or download the result.
+        converts physical units; converts number bases; and converts color formats. Core conversion runs in your
+        browser. Optional AI sends selected input to external providers.
       </p>
 
       <h2>Key features</h2>
@@ -88,7 +88,7 @@
         <li>Client-only <strong>Astro</strong> static site with React 19 islands.</li>
         <li>Optional AI via <code>@chirag127/oz-ai</code> (g4f multi-provider failover, no API key).</li>
         <li><strong>PWA-installable</strong> with offline support.</li>
-        <li><strong>100% in-browser</strong> — no upload, no signup, nothing stored.</li>
+        <li><strong>Local conversion</strong> — no upload or signup for core tools; optional AI sends selected input to external providers.</li>
       </ul>
 
       <div class="oriz-card">

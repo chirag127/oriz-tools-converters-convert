@@ -1,7 +1,7 @@
 import { Alert, Button, Card, CardContent, Label, NativeSelect, NativeSelectOption, Textarea } from '@chirag127/oriz-ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { onDropZone, downloadBlob, formatBytes, readAsText } from '@chirag127/oz-file'
-import { convertData, FORMAT_LABELS, type DataFormat } from '../lib/dataformats'
+import { convertData, spreadsheetSafeCsv, FORMAT_LABELS, type DataFormat } from '../lib/dataformats'
 import { explainData, inferSchema } from '../lib/ai'
 import { TransmuteButton, useCopy } from './Transmute'
 
@@ -77,6 +77,17 @@ export default function DataConverter() {
     downloadBlob(new Blob([output.text], { type: 'text/plain' }), `converted.${EXT[output.format]}`)
   }
 
+  const downloadSafeCsv = async () => {
+    if (!output?.text || output.format !== 'csv') return
+    const request = conversion.current
+    try {
+      const text = await spreadsheetSafeCsv(output.text)
+      if (request === conversion.current) downloadBlob(new Blob([text], { type: 'text/csv' }), 'converted-spreadsheet-safe.csv')
+    } catch (e) {
+      if (request === conversion.current) setErr((e as Error).message || String(e))
+    }
+  }
+
   const ai = async (kind: 'explain' | 'schema') => {
     setAiErr('')
     setAiOut('')
@@ -149,10 +160,14 @@ export default function DataConverter() {
                 {copied ? '✓ Copied' : 'Copy'}
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={download} disabled={!output?.text}>
-                Download
+                {output?.format === 'csv' ? 'Download raw CSV' : 'Download'}
               </Button>
+              {output?.format === 'csv' && <Button type="button" variant="outline" size="sm" onClick={downloadSafeCsv}>
+                Download spreadsheet-safe CSV
+              </Button>}
             </span>
           </div>
+          {output?.format === 'csv' && <p className="hint">Raw CSV preserves values but may execute formulas when opened in a spreadsheet. Use spreadsheet-safe CSV to prefix formula-like cells and headers; this changes those values.</p>}
           <Textarea
             className="min-h-80 bg-muted font-mono"
             value={output?.text ?? ''}
@@ -168,7 +183,7 @@ export default function DataConverter() {
       <Card size="sm" className="mt-6"><CardContent>
         <div className="ai__head">
           <strong>AI insight</strong>
-          <span className="hint">optional — describe the data or infer a JSON schema</span>
+          <span className="hint">Optional: describe the data or infer a JSON schema. Selected input is sent to an external AI provider; avoid sensitive data. Providers are selected for their no-log classification, but their handling cannot be independently guaranteed.</span>
           <span style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem' }}>
             <Button type="button" size="sm" onClick={() => ai('explain')} disabled={aiBusy || !input.trim()}>
               {aiBusy ? <span className="spinner" /> : 'Explain data'}

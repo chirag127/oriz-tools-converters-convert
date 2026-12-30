@@ -13,7 +13,7 @@ interface Props {
 }
 const {
   title = 'oriz Convert — Free Online Converter: CSV, JSON, YAML, XML, Units, Colors (no signup)',
-  description = 'Free online converter — CSV, JSON, YAML, XML, units, number bases and color formats. 100% in your browser, no upload, no signup. Instant, private, keyless.',
+  description = 'Free online converter — CSV, JSON, YAML, XML, units, number bases and color formats. Core conversions run locally without signup; optional AI sends selected data to external services.',
 } = Astro.props
 const base = import.meta.env.BASE_URL
 const siteUrl = new URL(base, Astro.site).href
@@ -65,5 +65,5 @@ const sidebar = {
   <Header slot="header" name="Oriz Convert" homeHref={base} nav={nav} tools={tools} sidebar={sidebar} />
   <Sidebar slot="sidebar" {...sidebar} />
   <article class="converter-content mx-auto w-full min-w-0 max-w-7xl"><slot /></article>
-  <Footer slot="footer" home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} name="Oriz Convert" blurb="Convert data, units, number bases and colors in your browser. No upload, no signup." sectionTitle="Convert" links={nav} toolsTitle="Converters" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-convert' }]} credit="100% client-side." />
+  <Footer slot="footer" home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }, { label: 'Software notices', href: `${base}THIRD_PARTY_NOTICES.txt` }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} name="Oriz Convert" blurb="Convert data, units, number bases and colors in your browser. No upload, no signup." sectionTitle="Convert" links={nav} toolsTitle="Converters" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-convert' }]} credit="Core conversions run locally; optional AI uses external services." />
 </BaseLayout>

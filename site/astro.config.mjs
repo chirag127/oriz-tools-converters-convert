@@ -8,6 +8,7 @@ import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 export default defineConfig({
   site: 'https://oriz.in',
   base: '/apps/convert/',
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     react(),
@@ -19,7 +20,7 @@ export default defineConfig({
       // generateSW globPatterns already includes the manifest and icons.
       includeManifest: false,
       includeManifestIcons: false,
-      includeAssets: ['.well-known/assetlinks.json'],
+      includeAssets: ['.well-known/assetlinks.json', 'THIRD_PARTY_NOTICES.txt'],
       manifest: {
         name: 'oriz Convert',
         short_name: 'Convert',
@@ -50,30 +51,8 @@ export default defineConfig({
       generateSW: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/apps/convert/',
-        navigateFallbackAllowlist: [/^\/apps\/convert\//],
+        navigateFallbackAllowlist: [/^\/apps\/convert\/(?:\?.*)?$/],
         navigateFallbackDenylist: [/^\/apps\/convert\/(?:api|\.well-known)(?:[/?]|$)/],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/([a-z0-9-]+\.)?pollinations\.ai\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-convert-ai-pollinations',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/([a-z0-9-]+\.)?g4f\.(dev|icu)\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oriz-app-convert-ai-g4f',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
       devOptions: { enabled: false },
     }),

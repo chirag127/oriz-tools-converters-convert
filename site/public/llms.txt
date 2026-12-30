@@ -1,12 +1,12 @@
 # oriz Convert
 
-> Free universal converter that runs 100% in your browser — no upload, no signup, nothing stored. Transmute structured data (CSV, JSON, YAML, XML), physical units, number bases, and color formats instantly. Optional keyless AI can describe a dataset or infer a JSON Schema.
+> Free universal converter for structured data (CSV, JSON, YAML, XML), units, number bases and colors. Core conversion runs locally without signup. Optional AI sends selected data to external providers.
 
 Live app: https://oriz.in/apps/convert/ — static Astro site with React 19 islands. All conversion is client-side; parsers load on demand. Optional AI via the shared `@chirag127/oz-ai` package (g4f multi-provider failover, no API key); core conversion works even when AI is down.
 
 ## Tools
 
-- [Data formats](https://oriz.in/apps/convert/): CSV ⇌ JSON ⇌ YAML ⇌ XML in any direction — paste text or drag-drop a file, copy or download the result.
+- [Data formats](https://oriz.in/apps/convert/): CSV ⇌ JSON ⇌ YAML ⇌ XML — paste or drop a file, then copy or download. Raw CSV preserves values and may execute formulas in spreadsheets; spreadsheet-safe CSV prefixes formula-like cells and headers, changing those values.
 - [Units](https://oriz.in/apps/convert/): length, mass, temperature, and data-size conversion — one value converts to every unit in the category at once.
 - [Number bases](https://oriz.in/apps/convert/): binary / octal / decimal / hex / base-2..36, arbitrary-precision via BigInt; accepts `0x`, `0b`, `0o` prefixes.
 - [Color](https://oriz.in/apps/convert/): HEX ⇌ RGB ⇌ HSL with alpha, live swatch, native color picker.
@@ -15,6 +15,7 @@ Live app: https://oriz.in/apps/convert/ — static Astro site with React 19 isla
 
 - Describe dataset: plain-language summary of a pasted dataset — fields, types, row count, one observation.
 - Infer JSON Schema: draft-07 schema inferred from sample data.
+- Selected input is sent to an external AI provider. Providers are selected for their no-log classification, but their handling cannot be independently guaranteed; avoid sensitive data.
 
 ## About
 
